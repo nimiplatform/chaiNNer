@@ -1,0 +1,78 @@
+schema_version: 2
+manifest_role: submitted-input
+profile: standalone
+app_id: io.github.nimiplatform.chainner
+public_slug: chainner
+carriers:
+  - managed-web
+  - web
+routing_mode: spa
+surface_tone: auto
+access_mode: guest-preview
+locales:
+  en:
+    display_name: chaiNNer
+    summary: Local-first node-graph image processing studio with DAG pixel pipelines, 2x bicubic/sharp upscaling, bilateral/median denoising, unsharp masking, levels and duotone grading, before/after split preview, .chn.json portability, and an on-demand Nimi AI Pipeline Architect.
+  zh:
+    display_name: chaiNNer 节点图像工坊
+    summary: 本地优先的节点式图像处理工作室，支持有向无环图逐像素执行、2x 双三次/锐化放大、双边/中值降噪、反锐化掩模、色阶与双色调调色、前后分屏预览、.chn.json 导入导出及按需 Nimi AI 管线架构师。
+app_access:
+  - runtime.consume
+  - integration.provide
+ai_slots:
+  - slot_id: pipeline_architect
+    capability_contract: text.generate
+    label: AI Pipeline Architect
+    description: Generates validated acyclic image restoration, upscaling, and color-grading node graphs as structured JSON chains ready to load and execute live on the pixel canvas.
+    required: true
+remote_access:
+  mode: direct
+storage_policy:
+  kind: nimi-mediated-default
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build
+  test_command: pnpm run test:app
+  targets:
+    desktop-universal:
+      payload_path: dist/renderer
+      runtime_entry: payload/index.html
+      build_command: pnpm run build
+    web:
+      payload_path: dist-web
+      runtime_entry: payload/index.html
+      build_command: pnpm run build:web
+local_development:
+  electron:
+    renderer_origin: http://127.0.0.1:4511
+  web:
+    command: pnpm run dev:web
+    local_port: 4511
+safety_profile:
+  intended_audience: general
+  content_descriptors: []
+  ai:
+    direct_interaction: true
+    interaction_notice: present
+    risk_features: []
+    subject_notice: not-applicable
+    outputs:
+      - modality: text
+        exposure: exportable
+        publication_control: not-applicable
+        in_product_notice: present
+        export_visible_marking: absent
+        machine_readable_marking: absent
+  data_practices:
+    publisher_direct_external_network: false
+    telemetry: []
+    third_party_account: none
+    user_content_sharing: none
+    commercial_features: []
+    sensitive_data_categories: []
+  high_impact_decision_uses: []
+metadata:
+  icon: assets/icon.png
+  author: chaiNNer-org and contributors; Nimi adaptation contributors
+  homepage_url: https://github.com/nimiplatform/chaiNNer
+  support_url: https://github.com/nimiplatform/chaiNNer/issues
