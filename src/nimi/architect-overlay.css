@@ -1,0 +1,139 @@
+.chn-nimi-trigger {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9000;
+  border: 1px solid #3182ce;
+  background: #2b6cb0;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.chn-nimi-trigger:hover {
+  background: #2c5282;
+}
+
+.chn-nimi-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 400px;
+  max-width: 92vw;
+  z-index: 9100;
+  background: #1a202c;
+  color: #edf2f7;
+  border-left: 1px solid #2d3748;
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.chn-nimi-drawer.hidden {
+  display: none;
+}
+
+.chn-nimi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2d3748;
+}
+
+.chn-nimi-title {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.chn-nimi-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chn-nimi-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chn-nimi-btn {
+  appearance: none;
+  border: 1px solid #4a5568;
+  background: #2d3748;
+  color: #edf2f7;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chn-nimi-btn:hover {
+  border-color: #63b3ed;
+}
+
+.chn-nimi-btn-primary {
+  background: #2b6cb0;
+  border-color: #3182ce;
+  color: #ffffff;
+}
+
+.chn-nimi-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.chn-nimi-notice {
+  font-size: 11px;
+  color: #a0aec0;
+  background: #171923;
+  border: 1px solid #2d3748;
+  border-radius: 6px;
+  padding: 8px;
+  line-height: 1.4;
+}
+
+.chn-nimi-textarea {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  border: 1px solid #4a5568;
+  border-radius: 6px;
+  background: #171923;
+  color: #edf2f7;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.chn-nimi-output {
+  flex: 1;
+  min-height: 160px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 10px;
+  border-radius: 6px;
+  background: #171923;
+  border: 1px solid #2d3748;
+  overflow-y: auto;
+}
+
+.chn-nimi-error {
+  font-size: 12px;
+  color: #fc8181;
+}

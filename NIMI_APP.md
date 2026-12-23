@@ -1,35 +1,39 @@
 # chaiNNer
 
-Build, wire, and run visual node-graph image restoration, upscaling, and color-grading pipelines directly in your browser—ready to process pixels immediately with zero sign-in wall.
+chaiNNer is a local-first, flowchart-based image processing GUI powered by the genuine upstream chaiNNer Python 3.11 Sanic backend (`chaiNNer_standard` with OpenCV, NumPy, Pillow, SciPy, Numba, PyMatting, and `chainner_ext`) and the upstream React Flow + Chakra UI node editor.
 
-## What you can do today
+## What You Can Do
 
-- **Run real client-side pixel pipelines**: Open any of three ready-to-run node chains (*Photo Restore & 2× Enhance*, *Pixel Art Crisp 2× Upscale*, and *Film Duotone Batch Grade*) and see live per-pixel execution on the HTML5 canvas with instant per-node timing (`ms`) and output resolution readouts (`W×H`).
-- **Load local images or built-in samples**: Drop or upload local PNG, JPEG, or WebP images into a **Load Image** node, or test chains against three crisp built-in sample rasters (*Vintage Scan Photo*, *Low-Res Pixel Sprite*, and *Noisy Night Street*).
-- **Compose visual node graphs**: Add nodes from the categorized **Node Palette Sidebar** across **Input & Output**, **Restoration & Upscale**, **Color & Tone**, and **Geometry & Composite**:
-  - `Load Image`, `Live Preview & Before/After Split`, `Export PNG / WebP`
-  - `2× Bicubic / Sharp Upscale`, `Unsharp Mask / Edge Enhance`, `Median / Bilateral Denoise`
-  - `Color & Levels Adjust` (Brightness, Contrast, Saturation, Gamma, Warmth), `Color Quantize / Posterize`, `Grayscale / Duotone LUT`
-  - `Crop / Resize`, `Blend / Composite`
-- **Wire Bezier edges with DAG safety**: Drag nodes across the dark canvas, click output and input ports to connect or disconnect Bezier wires, edit parameters live in the Inspector, and rely on built-in Kahn topological sorting with automatic cycle rejection.
-- **Inspect and export results**: Compare input against output with an interactive **Before/After Split** slider, export finished images as **PNG** or **WebP**, and export or import reusable `.chn.json` chain files.
-- **Design chains on demand with Nimi AI**: Open the **AI Architect** drawer to describe an image restoration or grading goal (for example, *"Build a 4-node restoration pipeline for a faded scanned photo: denoise, boost contrast and warmth, 2× sharpen upscale, and output preview"*), validate the generated DAG locally, and load and run it live on the canvas in one click.
-- **Share saved chains with other Nimi Apps**: When connected to Nimi PC, chaiNNer passively registers a read-only cross-app integration (`io.github.nimiplatform.chainner.chains.v1`) exposing `chains.list` and `chains.get_graph` to authorized partner apps.
+- **Build & execute real image processing node graphs**: Load local PNG/JPEG/WebP/TIFF images, chain resize, blur, sharpen, color grading, channel manipulation, and texture nodes executed by the real embedded Python/OpenCV engine, and save processed images to disk.
+- **Native `.chn` portability**: Save and reopen genuine upstream chaiNNer `.chn` chain files (including MD5 checksums and migration metadata) compatible with upstream chaiNNer.
+- **On-demand Nimi AI Pipeline Architect**: Open the floating **AI Pipeline Architect** drawer whenever you want Nimi AI (`pipeline_architect` slot) to design a validated acyclic `.chn` workflow grounded in your live Python backend node schemas and load it straight into the canvas.
 
-## Setup and sign-in
+## First Steps
 
-- No account, Python environment, cloud backend, or Nimi PC connection is required to build node graphs, process local images, inspect before/after output, export PNG/WebP images, or save and import `.chn.json` chains.
-- Connecting to Nimi PC is requested only on demand when you run **AI Pipeline Architect** (`pipeline_architect` text generation slot). Model configuration is managed in Nimi Center, and cross-app provider permissions are managed in Nimi Home Integrations.
+1. Launch chaiNNer — the bundled portable Python 3.11 + Sanic + `chaiNNer_standard` engine starts locally without requiring preinstalled Python or Nimi sign-in.
+2. Drag nodes from the left node selector onto the React Flow canvas, connect edges, and click **Run** to process local images.
+3. Click **AI Pipeline Architect** or open the Nimi Center handle whenever you want AI-assisted pipeline drafting.
 
-## Data and storage
+## Configuration
 
-- All saved node chains, node parameters, and studio preferences are stored locally in your browser's `localStorage`.
-- Local images dropped into **Load Image** stay in browser memory during your session and are processed entirely on-device via HTML5 Canvas `ImageData` pixel operations; no image pixels are uploaded to external servers.
-- No analytics, telemetry, or publisher external network requests are performed.
-- When you invoke the **AI Pipeline Architect**, only the text prompt describing your desired image pipeline is sent to your chosen Nimi Runtime model.
+- **AI Slot**: `pipeline_architect` (`text.generate`) — configured in Nimi Home / Nimi Center.
+- **Offline-Safe Defaults**: Automatic startup update checks (`checkForUpdatesOnStartup`) are disabled by default; core `chaiNNer_standard` nodes run 100% locally offline with bundled portable Python 3.11. Optional heavy ML frameworks (PyTorch/ONNX/NCNN/TensorRT) remain user-managed inside chaiNNer's dependency manager.
 
-## Limits and help
+## Data & Storage
 
-- Image processing runs client-side in JavaScript on RGBA `ImageData` buffers; very large uploaded photos are automatically scaled safely for responsive interactive editing, and heavyweight Python/PyTorch/ONNX neural model weights from desktop chaiNNer are not bundled in this lightweight web studio.
-- Export `.chn.json` chain files to back up or move pipelines between browsers.
-- Adapted from the GPL-3.0 licensed [chaiNNer](https://github.com/chaiNNer-org/chaiNNer) project by chaiNNer-org and contributors. Report Nimi adaptation issues at [nimiplatform/chaiNNer](https://github.com/nimiplatform/chaiNNer/issues).
+All chains, settings, and runtime files live locally inside the Nimi-assigned Electron host profile (`userData`):
+
+- `chains/*.chn`: Machine-local `.chn` node-graph files saved from the workspace or AI Pipeline Architect.
+- `settings.json`, `backend-storage/`, `logs/`: Machine-local editor settings, node storage, and backend logs.
+
+Signing out of Nimi or revoking a Nimi session immediately stops in-flight AI generations and clears account-scoped AI assistant output, while preserving your active node-graph canvas, local images, and `.chn` files.
+
+## Limitations
+
+- Desktop-only (`native` Electron carrier); requires Windows x64 or macOS arm64.
+- Local `.chn` files and settings under `userData` are machine-local per OS profile rather than isolated per Nimi account.
+- Bundled out of the box with portable Python 3.11 + `chaiNNer_standard`; optional GPU ML packages (PyTorch/TensorRT/ONNX/NCNN) are not pre-bundled due to multi-gigabyte driver-specific binaries.
+
+## Help & Attribution
+
+Adapted from [chaiNNer-org/chaiNNer](https://github.com/chaiNNer-org/chaiNNer) v0.26.1 under GPL-3.0. Report Nimi packaging or integration issues at [nimiplatform/chaiNNer](https://github.com/nimiplatform/chaiNNer/issues).

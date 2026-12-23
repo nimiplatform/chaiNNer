@@ -1,22 +1,32 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "target": "ES2023",
     "module": "ESNext",
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
+    "allowJs": true,
+    "checkJs": false,
     "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    "resolveJsonModule": true,
-    "isolatedModules": true,
+    "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "allowImportingTsExtensions": false,
-    "types": ["node", "vitest/globals", "vite/client"],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "paths": {
-      "@/*": ["./src/*"]
+      "rregex/lib/web": ["./node_modules/rregex/lib/web.d.ts"]
     }
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "vitest.config.ts"],
-  "exclude": ["node_modules", "dist", "dist-web"]
+  "include": [
+    "src/nimi/**/*.ts",
+    "src/main/SaveFile.ts",
+    "src/common/**/*.ts",
+    "src/custom.d.ts",
+    "src/globals.d.ts",
+    "src/i18next.d.ts",
+    "tests/nimi/**/*.ts",
+    "vite.config.mts",
+    "vitest.config.mts"
+  ]
 }

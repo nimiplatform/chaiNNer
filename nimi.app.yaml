@@ -2,20 +2,17 @@ schema_version: 2
 manifest_role: submitted-input
 profile: standalone
 app_id: io.github.nimiplatform.chainner
-public_slug: chainner
 carriers:
-  - managed-web
-  - web
-routing_mode: spa
+  - native
 surface_tone: auto
 access_mode: guest-preview
 locales:
   en:
     display_name: chaiNNer
-    summary: Local-first node-graph image processing studio with DAG pixel pipelines, 2x bicubic/sharp upscaling, bilateral/median denoising, unsharp masking, levels and duotone grading, before/after split preview, .chn.json portability, and an on-demand Nimi AI Pipeline Architect.
+    summary: Local-first node-graph image processing studio powered by the real embedded upstream chaiNNer Python 3.11 Sanic + OpenCV/NumPy/Pillow/SciPy engine, React Flow node editor, native .chn chains, and on-demand Nimi AI Pipeline Architect.
   zh:
     display_name: chaiNNer 节点图像工坊
-    summary: 本地优先的节点式图像处理工作室，支持有向无环图逐像素执行、2x 双三次/锐化放大、双边/中值降噪、反锐化掩模、色阶与双色调调色、前后分屏预览、.chn.json 导入导出及按需 Nimi AI 管线架构师。
+    summary: 本地优先的节点式图像处理桌面应用，完整内置原版 chaiNNer Python 3.11 Sanic + OpenCV/NumPy/Pillow/SciPy 后端引擎、React Flow 节点编辑器与原生 .chn 文件格式，支持按需 Nimi AI 管线架构师。
 app_access:
   - runtime.consume
   - integration.provide
@@ -23,31 +20,34 @@ ai_slots:
   - slot_id: pipeline_architect
     capability_contract: text.generate
     label: AI Pipeline Architect
-    description: Generates validated acyclic image restoration, upscaling, and color-grading node graphs as structured JSON chains ready to load and execute live on the pixel canvas.
+    description: Designs validated acyclic chaiNNer .chn image processing node graphs grounded in the live Python backend node schemas, ready to load into React Flow and execute.
     required: true
-remote_access:
-  mode: direct
 storage_policy:
-  kind: nimi-mediated-default
-build:
-  output_dir: dist/renderer
-  build_command: pnpm run build
-  test_command: pnpm run test:app
-  targets:
-    desktop-universal:
-      payload_path: dist/renderer
-      runtime_entry: payload/index.html
-      build_command: pnpm run build
-    web:
-      payload_path: dist-web
-      runtime_entry: payload/index.html
-      build_command: pnpm run build:web
+  kind: app-owned-os-storage
+  os_storage_disclosure:
+    - path_pattern: Electron userData within the local OS user / Nimi host profile (chains/*.chn)
+      purpose: Machine-local chaiNNer node-graph chain files (.chn) saved from the workspace or AI Pipeline Architect (not isolated per Nimi account)
+      expected_size_band: A few KB to several MB depending on saved node graphs
+    - path_pattern: Electron userData within the local OS user / Nimi host profile (settings.json, backend-storage/, logs/)
+      purpose: Machine-local chaiNNer editor settings, backend node storage, and runtime logs inside the Nimi host profile (not isolated per Nimi account)
+      expected_size_band: Under 25 MB
 local_development:
   electron:
     renderer_origin: http://127.0.0.1:4511
-  web:
-    command: pnpm run dev:web
-    local_port: 4511
+    host_source_directory: src-electron
+build:
+  output_dir: dist/renderer
+  build_command: pnpm run build:electron:production
+  test_command: pnpm run test:app
+  targets:
+    windows-x86_64:
+      payload_path: dist-electron-package/chainner-nimi-shell-win32-x64
+      runtime_entry: payload/chainner-nimi-shell.exe
+      build_command: pnpm run build:electron:production
+    macos-aarch64:
+      payload_path: dist-electron-package/chainner-nimi-shell-darwin-arm64
+      runtime_entry: payload/chainner-nimi-shell.app/Contents/MacOS/chainner-nimi-shell
+      build_command: pnpm run build:electron:production
 safety_profile:
   intended_audience: general
   content_descriptors: []

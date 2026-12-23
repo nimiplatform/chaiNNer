@@ -1,8 +1,15 @@
 .vite/
 dist/
 dist-web/
+dist-electron/
+dist-electron-package/
 node_modules/
 *.nimiapp
 .nimi/local/
+__pycache__/
+*.pyc
+*.pyo
+coverage/
+*.log
 .DS_Store
 Thumbs.db
