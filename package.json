@@ -12,7 +12,7 @@
   "author": "chaiNNer-org and contributors; Nimi adaptation contributors",
   "homepage": "https://github.com/nimiplatform/chaiNNer",
   "bugs": {
-    "url": "https://github.com/nimiplatform/chaiNNer/issues"
+    "url": "https://github.com/nimiplatform/nimi/issues"
   },
   "packageManager": "pnpm@10.34.9",
   "engines": {

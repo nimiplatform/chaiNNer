@@ -36,4 +36,4 @@ Signing out of Nimi or revoking a Nimi session immediately stops in-flight AI ge
 
 ## Help & Attribution
 
-Adapted from [chaiNNer-org/chaiNNer](https://github.com/chaiNNer-org/chaiNNer) v0.26.1 under GPL-3.0. Report Nimi packaging or integration issues at [nimiplatform/chaiNNer](https://github.com/nimiplatform/chaiNNer/issues).
+Adapted from [chaiNNer-org/chaiNNer](https://github.com/chaiNNer-org/chaiNNer) v0.26.1 under GPL-3.0. Report Nimi packaging or integration issues on the [Nimi issue tracker](https://github.com/nimiplatform/nimi/issues).

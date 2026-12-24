@@ -1,3 +1,9 @@
+> **Independent Nimi adaptation** of [chaiNNer-org/chaiNNer](https://github.com/chaiNNer-org/chaiNNer)
+>
+> Nimi maintains this unofficial fork. No upstream endorsement is implied. [Report issues with this version to Nimi](https://github.com/nimiplatform/nimi/issues).
+>
+> Upstream maintainers are welcome to take over the integration. We honor requests to remove it even when the license allows continued use. [Adaptation policy](https://github.com/nimiplatform/nimi/blob/main/OPEN_SOURCE_ADAPTATIONS.md) · [ecosystem@nimi.ai](mailto:ecosystem@nimi.ai)
+
 # chaiNNer (Nimi Native Desktop App)
 
 This repository restores the genuine upstream [chaiNNer](https://github.com/chaiNNer-org/chaiNNer) v0.26.1 Electron + React Flow + Python 3.11 Sanic + `chaiNNer_standard` image processing architecture as a desktop-only Nimi Native Electron App (`@nimiplatform/kit@0.27.0`, `@nimiplatform/app-shell@0.28.0`, `@nimiplatform/sdk@0.27.1`, `@nimiplatform/app-tools@0.18.1`).
